@@ -1,0 +1,123 @@
+@import './Login.css'; /* Heredamos los estilos base de auth */
+
+.otp-container {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.otp-input {
+  width: 48px;
+  height: 56px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #303030;
+  transition: all 0.2s;
+}
+
+.otp-input:focus {
+  outline: none;
+  border-color: #029E47;
+  box-shadow: 0 0 0 3px rgba(0, 168, 89, 0.1);
+}
+
+.terms-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 24px;
+  margin-top: 12px;
+}
+
+.terms-container input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #029E47;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.terms-container label {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.terms-container label a {
+  color: #029E47;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.terms-container label a:hover {
+  text-decoration: underline;
+}
+
+.auth-step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.step-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #eaeaea;
+  transition: all 0.3s;
+}
+
+.step-dot.active {
+  background-color: #029E47;
+  width: 24px;
+  border-radius: 4px;
+}
+
+.resend-code {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  margin-top: 16px;
+}
+
+.resend-code button {
+  background: none;
+  border: none;
+  color: #029E47;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 4px;
+}
+
+.resend-code button:disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+
+.btn-auth-back {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.btn-auth-back:hover {
+  color: #303030;
+}
+

@@ -1,0 +1,456 @@
+.select-role-container {
+  display: flex;
+  min-height: calc(100vh - 72px);
+  background-color: #ffffff; /* Fondo blanco */
+  background-image: 
+    /* Degradé verde Starken */
+    radial-gradient(circle at bottom right, rgba(232, 245, 238, 0.6) 0%, rgba(255, 255, 255, 1) 70%),
+    radial-gradient(circle at top left, rgba(0, 168, 89, 0.05) 0%, rgba(255, 255, 255, 1) 60%),
+    /* Cuadrícula de puntos tecnológicos */
+    radial-gradient(rgba(0, 168, 89, 0.08) 1.5px, transparent 1.5px),
+    /* Cuadrícula de líneas sutiles tipo blueprint */
+    linear-gradient(to right, rgba(0, 168, 89, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 168, 89, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 128px 128px, 128px 128px;
+  font-family: 'Inter', sans-serif;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Red de rutas y líneas de flujo logístico (sin nodos circulares) */
+
+/* Red de rutas y nodos logísticos */
+.tech-route-network {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+.tech-path {
+  stroke-dasharray: 4 2;
+  animation: techPathFlow 30s linear infinite;
+}
+
+.path-1 { stroke: rgba(0, 168, 89, 0.15); animation-duration: 20s; }
+.path-2 { stroke: rgba(0, 168, 89, 0.1); animation-duration: 25s; }
+.path-3 { stroke: rgba(0, 168, 89, 0.15); animation-duration: 22s; }
+.path-4 { stroke: rgba(0, 168, 89, 0.1); animation-duration: 28s; }
+.path-5 { stroke: rgba(0, 168, 89, 0.08); animation-duration: 35s; }
+.path-6 { stroke: rgba(0, 168, 89, 0.08); animation-duration: 32s; }
+
+@keyframes techPathFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.select-role-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 168, 89, 0.15);
+  border-radius: 24px;
+  padding: 48px;
+  max-width: 1040px;
+  width: 100%;
+  box-shadow: 0 20px 50px rgba(0, 168, 89, 0.05), 0 4px 12px rgba(0, 0, 0, 0.02);
+  animation: selectRoleSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.select-role-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #029E47 0%, #33798C 50%, #f97316 100%);
+  border-radius: 24px 24px 0 0;
+}
+
+@keyframes selectRoleSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.select-role-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.select-role-logo {
+  height: 88px;
+  margin-bottom: 16px;
+}
+
+.select-role-header h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.select-role-header p {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.role-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 32px 24px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.role-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: #cbd5e1;
+  transition: height 0.3s ease;
+}
+
+.role-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.role-icon-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.role-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+}
+
+.role-card p {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+  flex-grow: 1;
+}
+
+.role-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+  transition: color 0.3s ease;
+  margin-top: auto;
+}
+
+.role-card-footer svg {
+  transition: transform 0.3s ease;
+}
+
+/* Hover general de las Tarjetas (Solo en dispositivos con cursor) */
+@media (hover: hover) {
+  .role-card:hover {
+    transform: translateY(-8px);
+    border-color: transparent;
+    box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  .role-card:hover .role-card-accent {
+    height: 6px;
+  }
+
+  .role-card:hover .role-card-footer {
+    color: #0f172a;
+  }
+
+  .role-card:hover .role-card-footer svg {
+    transform: translateX(4px);
+  }
+
+  /* Personalización Persona Natural (Verde) */
+  .role-persona:hover {
+    box-shadow: 0 15px 30px rgba(0, 168, 89, 0.12);
+  }
+  .role-persona:hover .role-icon-wrapper {
+    background: #029E47;
+    color: #ffffff;
+  }
+
+  /* Personalización Somos Partner (Morado) */
+  .role-partner:hover {
+    box-shadow: 0 15px 30px rgba(124, 58, 237, 0.12);
+  }
+  .role-partner:hover .role-icon-wrapper {
+    background: #7c3aed;
+    color: #ffffff;
+  }
+
+  /* Personalización Empresas (Azul Petróleo) */
+  .role-empresas:hover {
+    box-shadow: 0 15px 30px rgba(14, 116, 144, 0.12);
+  }
+  .role-empresas:hover .role-icon-wrapper {
+    background: #0e7490;
+    color: #ffffff;
+  }
+}
+
+/* Personalización Persona Natural (Verde) - Estado por defecto */
+.role-persona .role-card-accent {
+  background: #029E47; /* Verde Starken */
+}
+.role-persona .role-badge {
+  background: #e6f6ee;
+  color: #029E47;
+}
+.role-persona .role-icon-wrapper {
+  background: rgba(0, 168, 89, 0.1);
+  color: #029E47;
+}
+
+/* Personalización Somos Partner (Morado) - Estado por defecto */
+.role-partner .role-card-accent {
+  background: #7c3aed; /* Morado */
+}
+.role-partner .role-badge {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+.role-partner .role-icon-wrapper {
+  background: rgba(124, 58, 237, 0.1);
+  color: #7c3aed;
+}
+
+/* Personalización Empresas (Azul Petróleo) - Estado por defecto */
+.role-empresas .role-card-accent {
+  background: #0e7490; /* Azul Petróleo más brillante */
+}
+.role-empresas .role-badge {
+  background: #cffafe;
+  color: #0e7490;
+}
+.role-empresas .role-icon-wrapper {
+  background: rgba(14, 116, 144, 0.1);
+  color: #0e7490;
+}
+
+.select-role-footer {
+  text-align: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 24px;
+}
+
+.select-role-footer p {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Responsividad */
+@media (max-width: 960px) {
+  .roles-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .select-role-card {
+    padding: 32px 24px;
+  }
+
+  .role-card {
+    padding: 24px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .role-card .role-icon-wrapper {
+    margin-bottom: 16px;
+  }
+
+  .role-card p {
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .select-role-container {
+    padding: 12px;
+    align-items: stretch;
+    min-height: 100vh;
+  }
+
+  .select-role-card {
+    padding: 20px 12px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 24px);
+    box-sizing: border-box;
+  }
+
+  .select-role-header {
+    margin-bottom: 24px;
+  }
+
+  .select-role-logo {
+    height: 88px;
+    margin-bottom: 4px;
+  }
+
+  .select-role-header h2 {
+    font-size: 18px;
+    margin-bottom: 2px;
+    letter-spacing: -0.3px;
+  }
+
+  .select-role-header p {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .roles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Tarjeta en formato Fila Grid Horizontal */
+  .role-card {
+    display: grid;
+    grid-template-columns: 44px 1fr 24px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 2px 16px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  
+  .role-card:hover {
+    transform: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  }
+
+  .role-card-accent {
+    width: 4px;
+    height: 100%;
+    border-radius: 4px 0 0 4px;
+    transition: none;
+  }
+
+  .role-card:hover .role-card-accent {
+    width: 4px;
+  }
+
+  .role-badge {
+    display: none;
+  }
+
+  .role-icon-wrapper {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+
+  .role-card h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 14px;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .role-card p {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .role-card-footer {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    justify-content: center;
+  }
+
+  .role-card-footer span {
+    display: none;
+  }
+
+  .role-card-footer svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .select-role-footer {
+    padding-top: 16px;
+    margin-top: auto;
+  }
+
+  .select-role-footer p {
+    font-size: 11px;
+  }
+}
+

@@ -1,0 +1,342 @@
+/* Onboarding Walkthrough CSS */
+
+/* Backdrop overlay to dim background */
+.onboarding-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(15, 23, 42, 0.65); /* Elegant slate-900 tint */
+  backdrop-filter: blur(2px);
+  z-index: 9999;
+  pointer-events: auto;
+  animation: fadeInBackdrop 0.3s ease forwards;
+}
+
+/* Spotlight style applied to active element */
+.onboarding-highlight {
+  position: relative !important;
+  z-index: 10000 !important;
+  pointer-events: none !important;
+  box-shadow: 0 0 0 10px rgba(0, 168, 89, 0.15), 
+              0 0 20px rgba(0, 168, 89, 0.3),
+              0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid var(--primary) !important;
+  background-color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Ensure highlights look good in dark theme */
+.theme-dark .onboarding-highlight {
+  background-color: #161b22 !important;
+  box-shadow: 0 0 0 10px rgba(0, 168, 89, 0.25), 
+              0 0 20px rgba(0, 168, 89, 0.4),
+              0 10px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* The floating onboarding modal card */
+.onboarding-card {
+  position: fixed;
+  width: 330px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 168, 89, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15), 
+              0 0 0 1px rgba(0, 0, 0, 0.05);
+  z-index: 10001;
+  color: #1e293b;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  animation: scaleInCard 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: top 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              left 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.theme-dark .onboarding-card {
+  background: rgba(22, 27, 34, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+              0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* AI assistant theme accents inside card */
+.onboarding-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.onboarding-mascot-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 168, 89, 0.1);
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.theme-dark .onboarding-mascot-badge {
+  background: rgba(0, 168, 89, 0.2);
+}
+
+.onboarding-step-counter {
+  font-size: 12px;
+  color: #64748b;
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.theme-dark .onboarding-step-counter {
+  color: #8b949e;
+}
+
+/* Onboarding copy */
+.onboarding-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.onboarding-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0 0 20px 0;
+}
+
+.theme-dark .onboarding-body {
+  color: #c9d1d9;
+}
+
+/* Footer controls */
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+}
+
+.theme-dark .onboarding-footer {
+  border-top-color: #30363d;
+}
+
+/* Skip link button */
+.onboarding-btn-skip {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.onboarding-btn-skip:hover {
+  color: #334155;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.theme-dark .onboarding-btn-skip {
+  color: #8b949e;
+}
+
+.theme-dark .onboarding-btn-skip:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Navigation grouping */
+.onboarding-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Arrow buttons */
+.onboarding-btn-arrow {
+  background: none;
+  border: none;
+  color: var(--primary);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 700;
+}
+
+.onboarding-btn-arrow:hover:not(:disabled) {
+  background: rgba(0, 168, 89, 0.1);
+}
+
+.onboarding-btn-arrow:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.theme-dark .onboarding-btn-arrow:disabled {
+  color: #4b5563;
+}
+
+/* Step dots indicator */
+.onboarding-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.onboarding-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+  transition: all 0.2s;
+}
+
+.theme-dark .onboarding-dot {
+  background-color: #484f58;
+}
+
+.onboarding-dot.active {
+  background-color: var(--primary);
+  transform: scale(1.2);
+}
+
+/* Tooltip pointing arrow */
+.onboarding-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.onboarding-arrow.up {
+  border-bottom: 10px solid rgba(255, 255, 255, 0.95);
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.theme-dark .onboarding-arrow.up {
+  border-bottom: 10px solid rgba(22, 27, 34, 0.95);
+}
+
+.onboarding-arrow.down {
+  border-top: 10px solid rgba(255, 255, 255, 0.95);
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.theme-dark .onboarding-arrow.down {
+  border-top: 10px solid rgba(22, 27, 34, 0.95);
+}
+
+/* Animations */
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleInCard {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Specific highlight fixes for custom controls */
+.qa-card.onboarding-highlight {
+  background-color: #ffffff !important;
+}
+.theme-dark .qa-card.onboarding-highlight {
+  background-color: #161b22 !important;
+}
+.db-search-area.onboarding-highlight {
+  background-color: #ffffff !important;
+}
+.theme-dark .db-search-area.onboarding-highlight {
+  background-color: #161b22 !important;
+}
+
+/* Somos Partner (theme-emprendedor) Spotlight and Card Overrides */
+.theme-emprendedor .onboarding-highlight {
+  box-shadow: 0 0 0 10px rgba(65, 28, 114, 0.15), 
+              0 0 20px rgba(65, 28, 114, 0.3),
+              0 10px 30px rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid var(--primary) !important;
+}
+
+.theme-dark.theme-emprendedor .onboarding-highlight {
+  box-shadow: 0 0 0 10px rgba(65, 28, 114, 0.25), 
+              0 0 20px rgba(65, 28, 114, 0.4),
+              0 10px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Maintain beautiful purple gradient background in Gamification widget when highlighted */
+.db-gamification-widget.onboarding-highlight {
+  background: var(--gami-bg) !important;
+  color: var(--gami-text) !important;
+}
+
+/* Ensure the onboarding card border aligns with the purple brand color for Somos Partner */
+.theme-emprendedor .onboarding-card {
+  border: 1px solid rgba(65, 28, 114, 0.2);
+}
+
+.theme-emprendedor .onboarding-mascot-badge {
+  background: rgba(65, 28, 114, 0.1);
+  color: var(--primary);
+}
+
+.theme-dark.theme-emprendedor .onboarding-mascot-badge {
+  background: rgba(65, 28, 114, 0.2);
+}
+
+.theme-emprendedor .onboarding-btn-arrow {
+  color: var(--primary);
+}
+
+.theme-emprendedor .onboarding-btn-arrow:hover:not(:disabled) {
+  background: rgba(65, 28, 114, 0.1);
+}
+
+.theme-emprendedor .onboarding-dot.active {
+  background-color: var(--primary);
+}
+
+/* Fix header stacking context during step 1 to prevent search bar blur */
+.db-topbar.onboarding-topbar-active {
+  position: relative !important;
+  z-index: auto !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Add extra scrollable space at the bottom of the dashboard during onboarding */
+.db-main-content.onboarding-active-scroll {
+  padding-bottom: 50vh !important;
+}
