@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import './Dashboard.css';
 import './Onboarding.css';
+import TrackingModule from '../components/TrackingModule';
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [activeRole, setActiveRole] = useState('Persona Natural');
+  const [activeRole, setActiveRole] = useState('Empresas');
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'seguimiento'
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [trackingNumber, setTrackingNumber] = useState('');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -687,8 +689,8 @@ const Dashboard = () => {
         </div>
         
         <nav className="db-nav-menu">
-          <Link to="#" className="db-nav-item active" title="Home" onClick={() => setIsMobileSidebarOpen(false)}><IconHome /> <span>Home</span></Link>
-          <Link to="/seguimiento" className="db-nav-item" title="Seguimiento" onClick={() => setIsMobileSidebarOpen(false)}><IconTrack /> <span>Seguimiento</span></Link>
+          <button type="button" className={`db-nav-item ${currentView === 'home' ? 'active' : ''}`} title="Home" onClick={() => { setCurrentView('home'); setIsMobileSidebarOpen(false); }}><IconHome /> <span>Home</span></button>
+          <button type="button" className={`db-nav-item ${currentView === 'seguimiento' ? 'active' : ''}`} title="Seguimiento" onClick={() => { setCurrentView('seguimiento'); setIsMobileSidebarOpen(false); }}><IconTrack /> <span>Seguimiento</span></button>
           <Link to="/cotizar" state={{ isLoggedIn: true }} className="db-nav-item" title="Cotizar" onClick={() => setIsMobileSidebarOpen(false)}><IconQuote /> <span>Cotizar</span></Link>
           <Link to="/emitir" state={{ isLoggedIn: true }} className="db-nav-item" title="Enviar" onClick={() => setIsMobileSidebarOpen(false)}><IconSend /> <span>Enviar</span></Link>
           <Link to="#" className="db-nav-item" title="Historial de envíos" onClick={() => setIsMobileSidebarOpen(false)}><IconHistory /> <span>Historial de envíos</span></Link>
