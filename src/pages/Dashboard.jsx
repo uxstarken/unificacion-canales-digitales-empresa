@@ -258,6 +258,10 @@ const Dashboard = () => {
   // Capturar rol inicial desde la pantalla intermedia SelectRole
   useEffect(() => {
     localStorage.setItem('isLoggedIn', 'true');
+    const params = new URLSearchParams(location.search);
+    if (params.get('view') === 'seguimiento' || location.state?.view === 'seguimiento') {
+      setCurrentView('seguimiento');
+    }
     if (location.state?.initialRole) {
       setActiveRole(location.state.initialRole);
       localStorage.setItem('userRole', location.state.initialRole);
@@ -807,7 +811,12 @@ const Dashboard = () => {
 
         <div className="db-page-divider"></div>
 
-        {/* DASHBOARD GRID */}
+        {/* DASHBOARD GRID / SEGUIMIENTO VIEW */}
+        {currentView === 'seguimiento' ? (
+          <div className="db-content-wrapper fade-in">
+            <TrackingModule />
+          </div>
+        ) : (
         <div className="db-content-wrapper">
           {/* Saludo exclusivo en mobile para ahorrar espacio en la cabecera */}
           <div className="db-greeting-mobile">
@@ -1999,6 +2008,7 @@ const Dashboard = () => {
             </>
           )}
         </div>
+        )}
       </main>
 
       {/* Floating AI Mascot Button */}
