@@ -14,7 +14,7 @@
 }
 
 /* ==========================================================================
-   1. HEADER / TOOLBAR DE CONTROL
+   1. HEADER / TOOLBAR SUPERIOR
    ========================================================================== */
 .tm-header-toolbar {
   display: flex;
@@ -45,53 +45,6 @@
   margin: 0;
 }
 
-.tm-toolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.tm-period-selector {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #334155;
-}
-
-.tm-period-selector select {
-  border: none;
-  background: transparent;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #1e293b;
-  outline: none;
-  cursor: pointer;
-}
-
-.tm-stat-pill {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: #f1f5f9;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.8125rem;
-  color: #475569;
-  font-weight: 500;
-}
-
-.tm-stat-pill strong {
-  color: #0f172a;
-  font-weight: 700;
-}
-
 .tm-btn-export {
   display: inline-flex;
   align-items: center;
@@ -114,7 +67,7 @@
 }
 
 /* ==========================================================================
-   2. BUSCADOR ESTILO HOME (B2B OPTIMIZADO)
+   2. BUSCADOR GLOBAL DE OFs (RASTREO DIRECTO)
    ========================================================================== */
 .tm-search-card {
   background: #ffffff;
@@ -226,71 +179,110 @@
   color: #0f172a;
 }
 
-/* Modal Masivo */
-.tm-bulk-modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 23, 42, 0.6);
-  backdrop-filter: blur(2px);
+/* Banner de búsqueda directa activa */
+.tm-direct-search-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: #3730a3;
+}
+
+.tm-direct-search-banner button {
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. BLOQUE DE RESUMEN MENSUAL Y KPIS COMPACTOS
+   ========================================================================== */
+.tm-kpi-container {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 14px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tm-kpi-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tm-kpi-section-title {
   display: flex;
   align-items: center;
-  justify-content: center;
-  z-index: 9999;
-}
-
-.tm-bulk-modal {
-  background: #ffffff;
-  border-radius: 16px;
-  width: 90%;
-  max-width: 520px;
-  padding: 24px;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
-.tm-bulk-modal h3 {
-  margin: 0 0 6px 0;
-  font-size: 1.125rem;
+  gap: 6px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #0f172a;
 }
 
-.tm-bulk-modal p {
-  font-size: 0.8125rem;
-  color: #64748b;
-  margin: 0 0 14px 0;
+.tm-kpi-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.tm-bulk-textarea {
-  width: 100%;
-  height: 140px;
-  padding: 12px;
-  border-radius: 8px;
+.tm-period-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
   border: 1.5px solid #cbd5e1;
-  font-family: inherit;
-  font-size: 0.875rem;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.tm-period-selector select {
+  border: none;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: #0f172a;
   outline: none;
-  resize: vertical;
-  box-sizing: border-box;
+  cursor: pointer;
 }
 
-.tm-bulk-textarea:focus {
-  border-color: #6366f1;
-}
-
-.tm-bulk-actions {
+.tm-stat-pill {
   display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 16px;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  color: #475569;
+  font-weight: 500;
 }
 
-/* ==========================================================================
-   3. KPI CARDS INTERACTIVAS (COMPACT HEIGHT - ALTURA REDUCIDA)
-   ========================================================================== */
+.tm-stat-pill strong {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+/* Grid de Cards */
 .tm-kpi-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -320,8 +312,8 @@
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  min-height: 66px;
-  max-height: 76px;
+  min-height: 64px;
+  max-height: 74px;
   box-sizing: border-box;
   user-select: none;
 }
@@ -338,10 +330,9 @@
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15), 0 4px 10px rgba(99, 102, 241, 0.1);
 }
 
-/* Ícono KPI Compacto */
 .tm-kpi-icon-box {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -356,7 +347,6 @@
 .tm-kpi-icon-delivered { background: #dcfce7; color: #16a34a; }
 .tm-kpi-icon-incidents { background: #fee2e2; color: #dc2626; }
 
-/* Contenido de texto KPI */
 .tm-kpi-content {
   display: flex;
   flex-direction: column;
@@ -364,7 +354,7 @@
 }
 
 .tm-kpi-value {
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.2;
@@ -401,7 +391,7 @@
 }
 
 /* ==========================================================================
-   4. DATA TABLE (GRID B2B)
+   4. DATA TABLE Y FILTROS CONTEXTUALES
    ========================================================================== */
 .tm-table-card {
   background: #ffffff;
@@ -421,7 +411,7 @@
   background: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .tm-table-filter-info {
@@ -431,15 +421,23 @@
   font-size: 0.8125rem;
   font-weight: 600;
   color: #334155;
+  flex-wrap: wrap;
 }
 
 .tm-filter-badge {
   background: #e0e7ff;
   color: #4338ca;
   font-size: 0.75rem;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
   font-weight: 700;
+}
+
+.tm-table-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .tm-table-quick-search {
@@ -449,16 +447,38 @@
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  padding: 4px 10px;
+  padding: 5px 10px;
 }
 
 .tm-table-quick-search input {
   border: none;
   background: transparent;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: #0f172a;
   outline: none;
-  width: 160px;
+  width: 200px;
+}
+
+.tm-select-delivery {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+.tm-btn-reset-filters {
+  background: none;
+  border: none;
+  color: #6366f1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
 }
 
 .tm-table-wrapper {
@@ -500,7 +520,6 @@
   background: #f5f5ff;
 }
 
-/* Celdas específicas */
 .tm-of-cell {
   font-weight: 700;
   color: #4338ca;
@@ -664,7 +683,71 @@
 }
 
 /* ==========================================================================
-   5. DRAWER LATERAL DE TRAZA (SLIDE-OVER PANEL)
+   5. MODAL MASIVO
+   ========================================================================== */
+.tm-bulk-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.tm-bulk-modal {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 520px;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.tm-bulk-modal h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.tm-bulk-modal p {
+  font-size: 0.8125rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+}
+
+.tm-bulk-textarea {
+  width: 100%;
+  height: 140px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: #0f172a;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.tm-bulk-textarea:focus {
+  border-color: #6366f1;
+}
+
+.tm-bulk-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   6. DRAWER LATERAL DE TRAZA (SLIDE-OVER PANEL)
    ========================================================================== */
 .tm-drawer-backdrop {
   position: fixed;
@@ -754,7 +837,6 @@
   gap: 20px;
 }
 
-/* Resumen rápido de OF */
 .tm-drawer-meta-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
@@ -870,7 +952,6 @@
   font-weight: 500;
 }
 
-/* Caja de resolución de Incidencias en Drawer */
 .tm-drawer-incident-box {
   background: #fff1f2;
   border: 1.5px solid #fecdd3;

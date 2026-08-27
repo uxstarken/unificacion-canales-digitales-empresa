@@ -1,12 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import './TrackingModule.css';
 
-// Dataset inicial realista de Órdenes de Flete (OFs) para Empresas
-const initialOrders = [
+// Dataset realista con órdenes repartidas en meses (Agosto, Julio, Junio)
+const allOrdersDatabase = [
+  // ==================== AGOSTO 2026 ====================
   {
     id: '222583926',
     date: '26/08/2026 09:15',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Agrícola Norte S.A.',
     rut: '76.452.120-K',
     origin: 'Santiago',
@@ -30,7 +31,7 @@ const initialOrders = [
   {
     id: '222583927',
     date: '26/08/2026 10:40',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Retail SpA (Sucursal Centro)',
     rut: '77.890.340-5',
     origin: 'Santiago',
@@ -53,7 +54,7 @@ const initialOrders = [
   {
     id: '222583928',
     date: '26/08/2026 11:05',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Importadora Valle Central',
     rut: '78.112.990-2',
     origin: 'Valparaíso',
@@ -76,7 +77,7 @@ const initialOrders = [
   {
     id: '222583929',
     date: '26/08/2026 11:30',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Comercializadora Sur Ltda.',
     rut: '76.908.432-1',
     origin: 'Santiago',
@@ -91,14 +92,13 @@ const initialOrders = [
     steps: [
       { name: 'Solicitud Creada', date: '26 Ago, 11:30', done: true },
       { name: 'Recepcionado HUB San Bernardo', date: '26 Ago, 15:40', active: true },
-      { name: 'En Tránsito Interurbano', date: 'Estimado 27 Ago', pending: true },
-      { name: 'En Reparto', date: 'Estimado 29 Ago', pending: true }
+      { name: 'En Tránsito Interurbano', date: 'Estimado 27 Ago', pending: true }
     ]
   },
   {
     id: '222583930',
     date: '26/08/2026 12:10',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Distribuidora Los Lagos',
     rut: '79.223.411-8',
     origin: 'Temuco',
@@ -112,14 +112,13 @@ const initialOrders = [
     total: '$7.800',
     steps: [
       { name: 'Solicitud Creada por Empresa', date: '26 Ago, 12:10', active: true },
-      { name: 'Pendiente de Retiro / Entrega en Sucursal', date: '--', pending: true },
-      { name: 'Recepción en Red Starken', date: '--', pending: true }
+      { name: 'Pendiente de Retiro / Entrega en Sucursal', date: '--', pending: true }
     ]
   },
   {
     id: '222583931',
     date: '25/08/2026 15:45',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Laboratorios Andinos S.A.',
     rut: '76.102.304-4',
     origin: 'Santiago',
@@ -134,14 +133,13 @@ const initialOrders = [
     steps: [
       { name: 'Solicitud Creada', date: '24 Ago, 10:00', done: true },
       { name: 'Recepcionado HUB Enea', date: '24 Ago, 14:00', done: true },
-      { name: 'Arribo a Sucursal Iquique', date: '25 Ago, 11:30', done: true },
       { name: '1er Intento de Entrega Fallido', date: '25 Ago, 15:45', alert: true, note: 'Sin morador en horario de visita.' }
     ]
   },
   {
     id: '222583932',
     date: '25/08/2026 16:20',
-    month: '2026-08',
+    period: '2026-08',
     recipient: 'Constructora del Maule',
     rut: '77.301.889-0',
     origin: 'Rancagua',
@@ -155,80 +153,114 @@ const initialOrders = [
     total: '$11.300',
     steps: [
       { name: 'Solicitud Creada', date: '24 Ago, 16:00', done: true },
-      { name: 'Recepcionado Rancagua', date: '24 Ago, 18:00', done: true },
-      { name: 'Entregado en Obra', date: '25 Ago, 16:20', done: true, note: 'Recepción bodega central.' }
+      { name: 'Entregado en Obra', date: '25 Ago, 16:20', done: true }
     ]
   },
+
+  // ==================== JULIO 2026 ====================
   {
-    id: '222583933',
-    date: '25/08/2026 17:00',
-    month: '2026-08',
-    recipient: 'Tecnología y Redes SpA',
-    rut: '76.882.113-7',
+    id: '222581100',
+    date: '29/07/2026 10:00',
+    period: '2026-07',
+    recipient: 'Tecnologías del Pacífico SpA',
+    rut: '76.221.800-4',
     origin: 'Santiago',
-    destination: 'Viña del Mar',
-    deliveryType: 'Sucursal',
-    status: 'transit',
-    statusLabel: 'En Camino',
-    incidentReason: '',
-    service: 'Starken Express',
-    payment: 'Cta Cte',
-    total: '$8.500',
-    steps: [
-      { name: 'Solicitud Creada', date: '25 Ago, 17:00', done: true },
-      { name: 'Recepcionado HUB Enea', date: '25 Ago, 20:00', done: true },
-      { name: 'En Ruta a Sucursal Viña 1 Norte', date: '26 Ago, 06:00', active: true }
-    ]
-  },
-  {
-    id: '222583934',
-    date: '24/08/2026 09:30',
-    month: '2026-08',
-    recipient: 'Farmacias Regionales',
-    rut: '78.554.009-3',
-    origin: 'Santiago',
-    destination: 'Arica',
+    destination: 'Rancagua',
     deliveryType: 'Domicilio',
     status: 'delivered',
     statusLabel: 'Entregado',
     incidentReason: '',
     service: 'Starken Express',
     payment: 'Cta Cte',
-    total: '$26.800',
+    total: '$8.900',
     steps: [
-      { name: 'Solicitud Creada', date: '23 Ago, 10:00', done: true },
-      { name: 'Recepcionado HUB Enea', date: '23 Ago, 15:00', done: true },
-      { name: 'Entregado en Farmacia Central', date: '24 Ago, 09:30', done: true }
+      { name: 'Solicitud Creada', date: '29 Jul, 10:00', done: true },
+      { name: 'Entregado a Destinatario', date: '30 Jul, 11:30', done: true }
     ]
   },
   {
-    id: '222583935',
-    date: '24/08/2026 14:15',
-    month: '2026-08',
-    recipient: 'Textiles Biobío Ltda.',
-    rut: '76.401.992-1',
-    origin: 'Chillán',
-    destination: 'Los Ángeles',
+    id: '222581101',
+    date: '25/07/2026 14:20',
+    period: '2026-07',
+    recipient: 'Agrocomercial Los Andes',
+    rut: '77.554.123-9',
+    origin: 'Talca',
+    destination: 'Curicó',
     deliveryType: 'Sucursal',
     status: 'delivered',
     statusLabel: 'Entregado',
     incidentReason: '',
     service: 'Starken Normal',
     payment: 'Cta Cte',
-    total: '$6.900',
+    total: '$6.500',
     steps: [
-      { name: 'Solicitud Creada', date: '23 Ago, 16:00', done: true },
-      { name: 'Entregado en Sucursal', date: '24 Ago, 14:15', done: true }
+      { name: 'Solicitud Creada', date: '25 Jul, 14:20', done: true },
+      { name: 'Entregado en Sucursal Curicó', date: '26 Jul, 16:00', done: true }
+    ]
+  },
+  {
+    id: '222581102',
+    date: '20/07/2026 09:30',
+    period: '2026-07',
+    recipient: 'Inversiones Mineras del Norte',
+    rut: '78.990.112-6',
+    origin: 'Santiago',
+    destination: 'Calama',
+    deliveryType: 'Domicilio',
+    status: 'delivered',
+    statusLabel: 'Entregado',
+    incidentReason: '',
+    service: 'Carga Pesada',
+    payment: 'Cta Cte',
+    total: '$48.000',
+    steps: [
+      { name: 'Solicitud Creada', date: '20 Jul, 09:30', done: true },
+      { name: 'Entregado en Faena', date: '22 Jul, 15:00', done: true }
+    ]
+  },
+
+  // ==================== JUNIO 2026 ====================
+  {
+    id: '222579001',
+    date: '18/06/2026 11:15',
+    period: '2026-06',
+    recipient: 'Distribuidora Austral',
+    rut: '76.887.332-1',
+    origin: 'Santiago',
+    destination: 'Punta Arenas',
+    deliveryType: 'Domicilio',
+    status: 'delivered',
+    statusLabel: 'Entregado',
+    incidentReason: '',
+    service: 'Starken Express',
+    payment: 'Cta Cte',
+    total: '$38.200',
+    steps: [
+      { name: 'Solicitud Creada', date: '18 Jun, 11:15', done: true },
+      { name: 'Entregado a Destinatario', date: '21 Jun, 12:40', done: true }
     ]
   }
 ];
 
+const periodStatsMap = {
+  '2026-08': { all: 2988, created: 320, hub: 410, transit: 390, delivered: 1850, incident: 18 },
+  '2026-07': { all: 3120, created: 0, hub: 0, transit: 0, delivered: 3105, incident: 15 },
+  '2026-06': { all: 2840, created: 0, hub: 0, transit: 0, delivered: 2828, incident: 12 },
+  'custom': { all: 3050, created: 320, hub: 410, transit: 390, delivered: 1912, incident: 18 }
+};
+
 const TrackingModule = () => {
-  const [orders, setOrders] = useState(initialOrders);
+  const [database, setDatabase] = useState(allOrdersDatabase);
   const [selectedPeriod, setSelectedPeriod] = useState('2026-08');
   const [activeKpiFilter, setActiveKpiFilter] = useState('all'); // all, created, hub, transit, delivered, incident
-  const [searchQuery, setSearchQuery] = useState('');
+  
+  // Buscador Global de OFs
+  const [globalOfSearch, setGlobalOfSearch] = useState('');
+  const [directSearchFound, setDirectSearchFound] = useState(null);
+
+  // Filtros internos de la tabla
   const [tableSearch, setTableSearch] = useState('');
+  const [deliveryTypeFilter, setDeliveryTypeFilter] = useState('all'); // all, Domicilio, Sucursal
   
   // Drawer lateral de detalle
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -241,47 +273,86 @@ const TrackingModule = () => {
   const [resolveNote, setResolveNote] = useState('');
   const [isResolvedSuccess, setIsResolvedSuccess] = useState(false);
 
-  // Totales de KPIs según datos
-  const kpiStats = useMemo(() => {
-    return {
-      all: 2988,
-      created: 320,
-      hub: 410,
-      transit: 390,
-      delivered: 1850,
-      incident: 18
-    };
-  }, []);
+  // KPIs dinámicos según el período seleccionado
+  const currentKpiStats = useMemo(() => {
+    return periodStatsMap[selectedPeriod] || periodStatsMap['2026-08'];
+  }, [selectedPeriod]);
 
-  // Filtrado de la tabla según KPI activo, buscador principal y buscador rápido de tabla
-  const filteredOrders = useMemo(() => {
-    return orders.filter(order => {
-      // Filtro KPI
+  // Manejador de búsqueda global de OF
+  const handleGlobalSearch = (e) => {
+    if (e) e.preventDefault();
+    if (!globalOfSearch.trim()) {
+      setDirectSearchFound(null);
+      return;
+    }
+    const q = globalOfSearch.trim().toLowerCase();
+    const found = database.find(o => o.id.toLowerCase().includes(q));
+    if (found) {
+      setDirectSearchFound(found);
+      setSelectedOrder(found); // Abre directamente el drawer
+    } else {
+      setDirectSearchFound('not_found');
+    }
+  };
+
+  const handleClearGlobalSearch = () => {
+    setGlobalOfSearch('');
+    setDirectSearchFound(null);
+  };
+
+  const handleBulkSubmit = () => {
+    if (!bulkInput.trim()) return;
+    const ids = bulkInput.split(/[\n, ]+/).filter(Boolean);
+    if (ids.length > 0) {
+      setGlobalOfSearch(ids[0]);
+      const found = database.find(o => o.id.includes(ids[0]));
+      if (found) {
+        setDirectSearchFound(found);
+        setSelectedOrder(found);
+      }
+    }
+    setIsBulkModalOpen(false);
+  };
+
+  // Filtrado de órdenes para la tabla
+  const displayedOrders = useMemo(() => {
+    // Si hay una búsqueda global directa activa, mostramos la orden buscada
+    if (directSearchFound && directSearchFound !== 'not_found') {
+      return [directSearchFound];
+    }
+
+    return database.filter(order => {
+      // 1. Filtro por Período / Mes
+      if (selectedPeriod !== 'custom' && order.period !== selectedPeriod) {
+        return false;
+      }
+
+      // 2. Filtro por KPI activo
       if (activeKpiFilter !== 'all' && order.status !== activeKpiFilter) {
         return false;
       }
-      // Filtro Buscador Principal
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase().trim();
+
+      // 3. Filtro por Modalidad (Domicilio / Sucursal)
+      if (deliveryTypeFilter !== 'all' && order.deliveryType !== deliveryTypeFilter) {
+        return false;
+      }
+
+      // 4. Filtro por texto en tabla (Cliente, RUT o Destino)
+      if (tableSearch.trim()) {
+        const q = tableSearch.toLowerCase().trim();
         const matchId = order.id.toLowerCase().includes(q);
         const matchRec = order.recipient.toLowerCase().includes(q);
         const matchRut = order.rut.toLowerCase().includes(q);
         const matchDest = order.destination.toLowerCase().includes(q);
         if (!matchId && !matchRec && !matchRut && !matchDest) return false;
       }
-      // Filtro Buscador Rápido de Tabla
-      if (tableSearch.trim()) {
-        const tq = tableSearch.toLowerCase().trim();
-        const matchId = order.id.toLowerCase().includes(tq);
-        const matchRec = order.recipient.toLowerCase().includes(tq);
-        const matchDest = order.destination.toLowerCase().includes(tq);
-        if (!matchId && !matchRec && !matchDest) return false;
-      }
+
       return true;
     });
-  }, [orders, activeKpiFilter, searchQuery, tableSearch]);
+  }, [database, selectedPeriod, activeKpiFilter, deliveryTypeFilter, tableSearch, directSearchFound]);
 
   const handleKpiClick = (filterKey) => {
+    setDirectSearchFound(null);
     if (activeKpiFilter === filterKey) {
       setActiveKpiFilter('all');
     } else {
@@ -289,22 +360,17 @@ const TrackingModule = () => {
     }
   };
 
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-  };
-
-  const handleBulkSubmit = () => {
-    if (!bulkInput.trim()) return;
-    const ids = bulkInput.split(/[\n, ]+/).filter(Boolean);
-    if (ids.length > 0) {
-      setSearchQuery(ids[0]);
-    }
-    setIsBulkModalOpen(false);
+  const handleResetFilters = () => {
+    setActiveKpiFilter('all');
+    setTableSearch('');
+    setDeliveryTypeFilter('all');
+    setDirectSearchFound(null);
+    setGlobalOfSearch('');
   };
 
   const handleResolveIncident = (orderId) => {
     if (!resolveNote.trim()) return;
-    setOrders(prev => prev.map(o => {
+    setDatabase(prev => prev.map(o => {
       if (o.id === orderId) {
         return {
           ...o,
@@ -334,7 +400,7 @@ const TrackingModule = () => {
 
   const exportToCSV = () => {
     const headers = "N° OF,Fecha,Destinatario,RUT,Origen,Destino,Tipo Entrega,Estado,Servicio,Total\n";
-    const rows = filteredOrders.map(o => 
+    const rows = displayedOrders.map(o => 
       `"${o.id}","${o.date}","${o.recipient}","${o.rut}","${o.origin}","${o.destination}","${o.deliveryType}","${o.statusLabel}","${o.service}","${o.total}"`
     ).join("\n");
     const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
@@ -347,9 +413,16 @@ const TrackingModule = () => {
     document.body.removeChild(link);
   };
 
+  const getPeriodLabel = (p) => {
+    if (p === '2026-08') return 'Agosto 2026';
+    if (p === '2026-07') return 'Julio 2026';
+    if (p === '2026-06') return 'Junio 2026';
+    return 'Últimos 30 días';
+  };
+
   return (
     <div className="tm-container">
-      {/* 1. HEADER / TOOLBAR DE CONTROL */}
+      {/* 1. HEADER / TOOLBAR SUPERIOR */}
       <div className="tm-header-toolbar">
         <div className="tm-title-group">
           <h2>
@@ -359,39 +432,22 @@ const TrackingModule = () => {
             </svg>
             Seguimiento y Control de Envíos
           </h2>
-          <p>Supervisa el ciclo de vida de tus órdenes de flete (OFs) en tiempo real</p>
+          <p>Supervisa el ciclo de vida de tus órdenes de flete en tiempo real y gestiona incidencias</p>
         </div>
 
-        <div className="tm-toolbar-actions">
-          <div className="tm-period-selector">
-            <span>📅 Período:</span>
-            <select value={selectedPeriod} onChange={(e) => setSelectedPeriod(e.target.value)}>
-              <option value="2026-08">Agosto 2026 (Mes actual)</option>
-              <option value="2026-07">Julio 2026</option>
-              <option value="2026-06">Junio 2026</option>
-              <option value="custom">Últimos 30 días</option>
-            </select>
-          </div>
-
-          <div className="tm-stat-pill">
-            <span>Total Mes:</span>
-            <strong>2.988 OFs</strong>
-          </div>
-
-          <button className="tm-btn-export" onClick={exportToCSV} title="Descargar reporte en formato Excel/CSV">
-            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            Exportar CSV
-          </button>
-        </div>
+        <button className="tm-btn-export" onClick={exportToCSV} title="Descargar reporte en formato Excel/CSV">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exportar Reporte CSV
+        </button>
       </div>
 
-      {/* 2. BUSCADOR DE OFs ESTILO HOME */}
+      {/* 2. BUSCADOR GLOBAL DE OFs (RASTREO DIRECTO EN TODO EL HISTORIAL) */}
       <div className="tm-search-card">
-        <form className="tm-search-form" onSubmit={handleSearchSubmit}>
+        <form className="tm-search-form" onSubmit={handleGlobalSearch}>
           <div className="tm-search-input-wrapper">
             <svg className="tm-search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
@@ -400,12 +456,12 @@ const TrackingModule = () => {
             <input 
               type="text"
               className="tm-search-input"
-              placeholder="Buscar por N° de OF (ej: 222583926), destinatario, RUT o destino..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Rastrear N° de OF directa (ej: 222583926) - Búsqueda global en todo el historial..."
+              value={globalOfSearch}
+              onChange={(e) => setGlobalOfSearch(e.target.value)}
             />
-            {searchQuery && (
-              <button type="button" className="tm-clear-btn" onClick={() => setSearchQuery('')} title="Limpiar búsqueda">
+            {globalOfSearch && (
+              <button type="button" className="tm-clear-btn" onClick={handleClearGlobalSearch} title="Limpiar búsqueda">
                 ✕
               </button>
             )}
@@ -427,167 +483,242 @@ const TrackingModule = () => {
             Búsqueda Masiva
           </button>
         </form>
+
+        {directSearchFound && directSearchFound !== 'not_found' && (
+          <div className="tm-direct-search-banner">
+            <span>
+              ✓ <strong>OF #{directSearchFound.id}</strong> localizada en el historial ({getPeriodLabel(directSearchFound.period)}).
+            </span>
+            <button type="button" onClick={handleClearGlobalSearch}>
+              Ver listado mensual de {getPeriodLabel(selectedPeriod)}
+            </button>
+          </div>
+        )}
+
+        {directSearchFound === 'not_found' && (
+          <div className="tm-direct-search-banner" style={{ background: '#fef2f2', borderColor: '#fca5a5', color: '#991b1b' }}>
+            <span>
+              ✕ No se encontró ninguna orden con el número <strong>"{globalOfSearch}"</strong> en el historial.
+            </span>
+            <button type="button" style={{ color: '#dc2626' }} onClick={handleClearGlobalSearch}>
+              Limpiar
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* 3. KPI CARDS INTERACTIVAS (COMPACT HEIGHT) */}
-      <div className="tm-kpi-grid">
-        {/* Todas */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'all' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('all')}
-          title="Ver todas las órdenes de flete"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-all">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="8" y1="6" x2="21" y2="6"></line>
-              <line x1="8" y1="12" x2="21" y2="12"></line>
-              <line x1="8" y1="18" x2="21" y2="18"></line>
-              <line x1="3" y1="6" x2="3.01" y2="6"></line>
-              <line x1="3" y1="12" x2="3.01" y2="12"></line>
-              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      {/* 3. BLOQUE DE RESUMEN MENSUAL Y KPIS COMPACTOS */}
+      <div className="tm-kpi-container">
+        <div className="tm-kpi-header-row">
+          <div className="tm-kpi-section-title">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="#6366f1" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
+            <span>Rendimiento y Estados del Período</span>
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value">{kpiStats.all.toLocaleString()}</span>
-            <span className="tm-kpi-label">Todas las OFs</span>
-            <span className="tm-kpi-sub">Total del período</span>
+
+          <div className="tm-kpi-controls">
+            <div className="tm-period-selector">
+              <span>📅 Período:</span>
+              <select 
+                value={selectedPeriod} 
+                onChange={(e) => {
+                  setSelectedPeriod(e.target.value);
+                  setDirectSearchFound(null);
+                }}
+              >
+                <option value="2026-08">Agosto 2026 (Mes actual)</option>
+                <option value="2026-07">Julio 2026</option>
+                <option value="2026-06">Junio 2026</option>
+                <option value="custom">Últimos 30 días</option>
+              </select>
+            </div>
+
+            <div className="tm-stat-pill">
+              <span>Total Período:</span>
+              <strong>{currentKpiStats.all.toLocaleString()} OFs</strong>
+            </div>
           </div>
-          {activeKpiFilter === 'all' && <div className="tm-kpi-active-indicator" />}
         </div>
 
-        {/* Creadas */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'created' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('created')}
-          title="Filtrar por órdenes creadas / listas para retiro"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-created">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="12" y1="18" x2="12" y2="12"></line>
-              <line x1="9" y1="15" x2="15" y2="15"></line>
-            </svg>
+        {/* Grid de 6 KPI Cards Compactas */}
+        <div className="tm-kpi-grid">
+          {/* Todas */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'all' && !directSearchFound ? 'active' : ''}`}
+            onClick={() => handleKpiClick('all')}
+            title="Ver todas las órdenes del mes"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-all">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value">{currentKpiStats.all.toLocaleString()}</span>
+              <span className="tm-kpi-label">Todas las OFs</span>
+              <span className="tm-kpi-sub">{getPeriodLabel(selectedPeriod)}</span>
+            </div>
+            {activeKpiFilter === 'all' && !directSearchFound && <div className="tm-kpi-active-indicator" />}
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value">{kpiStats.created}</span>
-            <span className="tm-kpi-label">Creadas</span>
-            <span className="tm-kpi-sub">Listas para retiro</span>
-          </div>
-          {activeKpiFilter === 'created' && <div className="tm-kpi-active-indicator" />}
-        </div>
 
-        {/* En HUB Starken */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'hub' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('hub')}
-          title="Filtrar por órdenes recepcionadas en Starken"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-hub">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
-            </svg>
+          {/* Creadas */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'created' ? 'active' : ''}`}
+            onClick={() => handleKpiClick('created')}
+            title="Filtrar por órdenes creadas / listas para retiro"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-created">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value">{currentKpiStats.created}</span>
+              <span className="tm-kpi-label">Creadas</span>
+              <span className="tm-kpi-sub">Listas para retiro</span>
+            </div>
+            {activeKpiFilter === 'created' && <div className="tm-kpi-active-indicator" />}
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value">{kpiStats.hub}</span>
-            <span className="tm-kpi-label">En Starken</span>
-            <span className="tm-kpi-sub">Recepcionadas</span>
-          </div>
-          {activeKpiFilter === 'hub' && <div className="tm-kpi-active-indicator" />}
-        </div>
 
-        {/* En Ruta / Reparto */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'transit' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('transit')}
-          title="Filtrar por órdenes en ruta / transporte"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-transit">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
+          {/* En HUB Starken */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'hub' ? 'active' : ''}`}
+            onClick={() => handleKpiClick('hub')}
+            title="Filtrar por órdenes recepcionadas en Starken"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-hub">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value">{currentKpiStats.hub}</span>
+              <span className="tm-kpi-label">En Starken</span>
+              <span className="tm-kpi-sub">Recepcionadas</span>
+            </div>
+            {activeKpiFilter === 'hub' && <div className="tm-kpi-active-indicator" />}
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value">{kpiStats.transit}</span>
-            <span className="tm-kpi-label">En Ruta</span>
-            <span className="tm-kpi-sub">Hacia destino</span>
-          </div>
-          {activeKpiFilter === 'transit' && <div className="tm-kpi-active-indicator" />}
-        </div>
 
-        {/* Entregadas */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'delivered' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('delivered')}
-          title="Filtrar por órdenes entregadas"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-delivered">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
+          {/* En Ruta / Reparto */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'transit' ? 'active' : ''}`}
+            onClick={() => handleKpiClick('transit')}
+            title="Filtrar por órdenes en ruta / transporte"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-transit">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value">{currentKpiStats.transit}</span>
+              <span className="tm-kpi-label">En Ruta</span>
+              <span className="tm-kpi-sub">Hacia destino</span>
+            </div>
+            {activeKpiFilter === 'transit' && <div className="tm-kpi-active-indicator" />}
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value">{kpiStats.delivered.toLocaleString()}</span>
-            <span className="tm-kpi-label">Entregadas</span>
-            <span className="tm-kpi-sub">98.2% a tiempo</span>
-          </div>
-          {activeKpiFilter === 'delivered' && <div className="tm-kpi-active-indicator" />}
-        </div>
 
-        {/* Incidencias */}
-        <div 
-          className={`tm-kpi-card ${activeKpiFilter === 'incident' ? 'active' : ''}`}
-          onClick={() => handleKpiClick('incident')}
-          title="Filtrar por órdenes con incidencia activa"
-        >
-          <div className="tm-kpi-icon-box tm-kpi-icon-incidents">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-              <line x1="12" y1="9" x2="12" y2="13"></line>
-              <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
+          {/* Entregadas */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'delivered' ? 'active' : ''}`}
+            onClick={() => handleKpiClick('delivered')}
+            title="Filtrar por órdenes entregadas"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-delivered">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value">{currentKpiStats.delivered.toLocaleString()}</span>
+              <span className="tm-kpi-label">Entregadas</span>
+              <span className="tm-kpi-sub">98.2% a tiempo</span>
+            </div>
+            {activeKpiFilter === 'delivered' && <div className="tm-kpi-active-indicator" />}
           </div>
-          <div className="tm-kpi-content">
-            <span className="tm-kpi-value" style={{ color: '#dc2626' }}>{kpiStats.incident}</span>
-            <span className="tm-kpi-label" style={{ color: '#b91c1c' }}>Incidencias</span>
-            <span className="tm-kpi-sub">Requiere acción</span>
+
+          {/* Incidencias */}
+          <div 
+            className={`tm-kpi-card ${activeKpiFilter === 'incident' ? 'active' : ''}`}
+            onClick={() => handleKpiClick('incident')}
+            title="Filtrar por órdenes con incidencia activa"
+          >
+            <div className="tm-kpi-icon-box tm-kpi-icon-incidents">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              </svg>
+            </div>
+            <div className="tm-kpi-content">
+              <span className="tm-kpi-value" style={{ color: '#dc2626' }}>{currentKpiStats.incident}</span>
+              <span className="tm-kpi-label" style={{ color: '#b91c1c' }}>Incidencias</span>
+              <span className="tm-kpi-sub">Requiere acción</span>
+            </div>
+            {activeKpiFilter === 'incident' && <div className="tm-kpi-active-indicator" />}
           </div>
-          {activeKpiFilter === 'incident' && <div className="tm-kpi-active-indicator" />}
         </div>
       </div>
 
-      {/* 4. TABLA DINÁMICA DE ÓRDENES */}
+      {/* 4. DATA TABLE Y FILTROS CONTEXTUALES */}
       <div className="tm-table-card">
         <div className="tm-table-header-bar">
           <div className="tm-table-filter-info">
-            <span>Mostrando:</span>
+            <span>Listado de {getPeriodLabel(selectedPeriod)}:</span>
             <span className="tm-filter-badge">
-              {activeKpiFilter === 'all' && 'Todas las OFs'}
-              {activeKpiFilter === 'created' && 'OFs Creadas / Por Retirar'}
-              {activeKpiFilter === 'hub' && 'OFs en HUB Starken'}
-              {activeKpiFilter === 'transit' && 'OFs en Ruta / Reparto'}
-              {activeKpiFilter === 'delivered' && 'OFs Entregadas'}
-              {activeKpiFilter === 'incident' && 'OFs con Incidencia'}
+              {activeKpiFilter === 'all' && 'Todas'}
+              {activeKpiFilter === 'created' && 'Creadas / Por Retirar'}
+              {activeKpiFilter === 'hub' && 'En HUB Starken'}
+              {activeKpiFilter === 'transit' && 'En Ruta'}
+              {activeKpiFilter === 'delivered' && 'Entregadas'}
+              {activeKpiFilter === 'incident' && 'Con Incidencia'}
             </span>
-            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>({filteredOrders.length} resultados)</span>
+            <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
+              ({displayedOrders.length} {displayedOrders.length === 1 ? 'registro' : 'registros'})
+            </span>
           </div>
 
-          <div className="tm-table-quick-search">
-            <svg viewBox="0 0 24 24" width="14" height="14" stroke="#94a3b8" strokeWidth="2" fill="none">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input 
-              type="text" 
-              placeholder="Filtrar en tabla..."
-              value={tableSearch}
-              onChange={(e) => setTableSearch(e.target.value)}
-            />
+          <div className="tm-table-controls-group">
+            {/* Buscador interno por cliente, RUT o comuna */}
+            <div className="tm-table-quick-search">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="#94a3b8" strokeWidth="2" fill="none">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input 
+                type="text" 
+                placeholder="Filtrar por cliente, RUT o destino..."
+                value={tableSearch}
+                onChange={(e) => setTableSearch(e.target.value)}
+              />
+            </div>
+
+            {/* Dropdown de Modalidad */}
+            <select 
+              className="tm-select-delivery"
+              value={deliveryTypeFilter}
+              onChange={(e) => setDeliveryTypeFilter(e.target.value)}
+            >
+              <option value="all">Modalidad: Todas</option>
+              <option value="Domicilio">A Domicilio</option>
+              <option value="Sucursal">A Sucursal</option>
+            </select>
+
+            {(activeKpiFilter !== 'all' || tableSearch || deliveryTypeFilter !== 'all' || directSearchFound) && (
+              <button className="tm-btn-reset-filters" onClick={handleResetFilters}>
+                Limpiar filtros
+              </button>
+            )}
           </div>
         </div>
 
@@ -599,27 +730,34 @@ const TrackingModule = () => {
                 <th>Fecha Emisión</th>
                 <th>Destinatario / RUT</th>
                 <th>Ruta</th>
-                <th>Tipo</th>
+                <th>Modalidad</th>
                 <th>Estado Actual</th>
                 <th>Acciones</th>
               </tr>
             </thead>
             <tbody>
-              {filteredOrders.length === 0 ? (
+              {displayedOrders.length === 0 ? (
                 <tr>
-                  <td colSpan="7" style={{ textAlign: 'center', padding: '36px', color: '#64748b' }}>
+                  <td colSpan="7" style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                       <svg viewBox="0 0 24 24" width="36" height="36" stroke="#cbd5e1" strokeWidth="1.5" fill="none">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                       </svg>
-                      <strong>No se encontraron órdenes para este filtro o búsqueda.</strong>
-                      <span style={{ fontSize: '0.75rem' }}>Prueba seleccionando otro estado o limpiando el texto del buscador.</span>
+                      <strong>No se encontraron órdenes para este filtro en {getPeriodLabel(selectedPeriod)}.</strong>
+                      <span style={{ fontSize: '0.75rem' }}>Prueba cambiando el mes, seleccionando otra tarjeta o limpiando el filtro de búsqueda.</span>
+                      <button 
+                        className="tm-btn-bulk" 
+                        style={{ marginTop: '8px', height: '32px', fontSize: '0.75rem' }} 
+                        onClick={handleResetFilters}
+                      >
+                        Restablecer filtros
+                      </button>
                     </div>
                   </td>
                 </tr>
               ) : (
-                filteredOrders.map(order => (
+                displayedOrders.map(order => (
                   <tr key={order.id} className={selectedOrder?.id === order.id ? 'selected' : ''}>
                     <td>
                       <span className="tm-of-cell" onClick={() => setSelectedOrder(order)}>
@@ -691,7 +829,7 @@ const TrackingModule = () => {
 
         {/* Paginación */}
         <div className="tm-pagination-bar">
-          <span>Mostrando 1 - {filteredOrders.length} de {filteredOrders.length} registros cargados</span>
+          <span>Mostrando {displayedOrders.length} de {currentKpiStats.all.toLocaleString()} órdenes registradas</span>
           <div className="tm-pagination-btns">
             <button className="tm-page-btn" disabled>«</button>
             <button className="tm-page-btn active">1</button>
@@ -708,7 +846,7 @@ const TrackingModule = () => {
             <p>Ingresa hasta 50 números de seguimiento separados por coma, espacio o salto de línea:</p>
             <textarea 
               className="tm-bulk-textarea"
-              placeholder="Ejemplo:&#10;222583926&#10;222583927&#10;222583928"
+              placeholder="Ejemplo:&#10;222583926&#10;222583927&#10;222581100"
               value={bulkInput}
               onChange={e => setBulkInput(e.target.value)}
             />
